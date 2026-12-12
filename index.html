@@ -1,0 +1,861 @@
+12.12 9:51 AM
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Suraj Patel - DevOps Engineer Portfolio">
+  <title>Suraj Patel | DevOps Engineer</title>
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg2: #0b1728;
+      --card: #0e1c2e;
+      --text: #edf5ff;
+      --muted: #94a8bd;
+      --blue: #42b8ff;
+      --green: #2fe6a6;
+      --border: rgba(148,168,189,.15);
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.7;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+    /* NAVBAR */
+    nav {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 100;
+      background: rgba(7,17,31,.9);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+    }
+    .nav-inner {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .logo span {
+      color: var(--blue);
+    }
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      transition: .2s;
+    }
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+    #menu {
+      display: none;
+      background: transparent;
+      border: 0;
+      color: white;
+      font-size: 25px;
+      cursor: pointer;
+    }
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 110px 0 60px;
+      background:
+        radial-gradient(
+          circle at 75% 30%,
+          rgba(66,184,255,.13),
+          transparent 35%
+        );
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 60px;
+    }
+    .hello {
+      color: var(--blue);
+      letter-spacing: 4px;
+      font-weight: bold;
+    }
+    h1 {
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      line-height: 1;
+      margin: 10px 0;
+    }
+    h1 span {
+      color: var(--blue);
+    }
+    .hero h2 {
+      color: var(--muted);
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+    .hero-description {
+      color: var(--muted);
+      max-width: 580px;
+      margin-bottom: 25px;
+      font-size: 1.05rem;
+    }
+    .buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 11px 20px;
+      border: 1px solid var(--blue);
+      border-radius: 7px;
+      font-weight: bold;
+      transition: .25s;
+    }
+    .primary {
+      background: var(--blue);
+      color: #02101c;
+    }
+    .primary:hover {
+      transform: translateY(-3px);
+      background: #77ceff;
+    }
+    .secondary {
+      color: var(--blue);
+    }
+    .secondary:hover {
+      transform: translateY(-3px);
+      background: rgba(66,184,255,.08);
+    }
+    /* TERMINAL */
+    .terminal {
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #050b12;
+      box-shadow: 0 20px 60px rgba(0,0,0,.3);
+    }
+    .terminal-header {
+      background: #101b29;
+      padding: 13px;
+      display: flex;
+      gap: 8px;
+    }
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .red { background: #ff5f57; }
+    .yellow { background: #febc2e; }
+    .green { background: #28c840; }
+    .terminal-body {
+      min-height: 300px;
+      padding: 25px;
+      font-family: monospace;
+      font-size: 14px;
+    }
+    .terminal-body p {
+      margin-bottom: 12px;
+    }
+    .prompt {
+      color: var(--green);
+    }
+    .output {
+      color: #88d5ff;
+      padding-left: 18px;
+    }
+    .cursor {
+      color: var(--green);
+      animation: blink .8s infinite;
+    }
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+    /* GENERAL */
+    section {
+      padding: 90px 0;
+    }
+    .alternate {
+      background: var(--bg2);
+    }
+    .section-title {
+      margin-bottom: 45px;
+    }
+    .section-title p {
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
+    .section-title h2 {
+      font-size: clamp(2rem, 5vw, 3rem);
+    }
+    .note {
+      color: #70869c;
+      font-size: 13px;
+    }
+    /* ABOUT */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+    }
+    .about p {
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .about-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px;
+    }
+    .card strong {
+      color: var(--blue);
+      display: block;
+      margin-bottom: 5px;
+    }
+    .card span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    /* SKILLS */
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 15px;
+    }
+    .skill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 25px 20px;
+      transition: .3s;
+    }
+    .skill:hover {
+      transform: translateY(-5px);
+      border-color: var(--blue);
+    }
+    .skill h3 {
+      margin-bottom: 7px;
+      color: var(--blue);
+    }
+    .skill p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    /* EXPERIENCE */
+    .timeline {
+      max-width: 800px;
+      border-left: 2px solid var(--border);
+      padding-left: 30px;
+    }
+    .job {
+      position: relative;
+      margin-bottom: 45px;
+    }
+    .job::before {
+      content: "";
+      position: absolute;
+      left: -39px;
+      top: 7px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 3px solid var(--blue);
+    }
+    .job small {
+      color: var(--blue);
+    }
+    .job h3 {
+      font-size: 22px;
+    }
+    .job h4,
+    .job p {
+      color: var(--muted);
+    }
+    .job p {
+      margin-top: 10px;
+    }
+    /* PROJECTS */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 20px;
+    }
+    .project {
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      transition: .3s;
+    }
+    .project:hover {
+      transform: translateY(-6px);
+      border-color: var(--blue);
+    }
+    .number {
+      color: var(--blue);
+      font-family: monospace;
+      margin-bottom: 20px;
+    }
+    .project h3 {
+      margin-bottom: 13px;
+    }
+    .project p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .tags {
+      margin: 20px 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tags span {
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 5px;
+      font-size: 12px;
+      color: #8bd3ff;
+    }
+    .project a {
+      margin-top: auto;
+      color: var(--blue);
+      font-weight: bold;
+    }
+    /* CONTACT */
+    .contact {
+      text-align: center;
+    }
+    .contact > p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 25px;
+    }
+    .email {
+      display: block;
+      color: var(--blue);
+      font-size: clamp(20px,4vw,30px);
+      font-weight: bold;
+      margin-bottom: 25px;
+    }
+    .contact .buttons {
+      justify-content: center;
+    }
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 25px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 14px;
+    }
+    /* TOP BUTTON */
+    #top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      height: 43px;
+      width: 43px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #00101d;
+      cursor: pointer;
+      font-size: 19px;
+      font-weight: bold;
+      opacity: 0;
+      visibility: hidden;
+      transition: .2s;
+    }
+    #top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    /* RESPONSIVE */
+    @media(max-width:900px) {
+      .hero-grid,
+      .about {
+        grid-template-columns: 1fr;
+      }
+      .skills {
+        grid-template-columns: repeat(2,1fr);
+      }
+      .projects {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media(max-width:650px) {
+      #menu {
+        display: block;
+      }
+      .nav-links {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        display: none;
+        flex-direction: column;
+        padding: 25px;
+        background: #07111f;
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .skills,
+      .about-cards {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        text-align: center;
+      }
+      .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .buttons {
+        justify-content: center;
+      }
+      section {
+        padding: 70px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="container nav-inner">
+      <a href="#home" class="logo">
+        Suraj<span>.</span>
+      </a>
+      <button id="menu" type="button" aria-label="Toggle menu">
+        ☰
+      </button>
+      <ul class="nav-links" id="nav">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+  <!-- HERO -->
+  <header class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <p class="hello">HELLO, I'M</p>
+        <h1>
+          Suraj <span>Patel</span>
+        </h1>
+        <h2>DevOps Engineer</h2>
+        <p class="hero-description">
+          I build reliable cloud infrastructure, automate deployments
+          and create efficient CI/CD pipelines for modern applications.
+        </p>
+        <div class="buttons">
+          <a class="btn primary" href="#projects">
+            View Projects
+          </a>
+          <a class="btn secondary" href="#contact">
+            Contact Me
+          </a>
+        </div>
+      </div>
+      <div class="terminal">
+        <div class="terminal-header">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <div class="terminal-body">
+          <p>
+            <span class="prompt">$</span> whoami
+          </p>
+          <p class="output">Suraj Patel</p>
+          <p>
+            <span class="prompt">$</span> cat role.txt
+          </p>
+          <p class="output">DevOps Engineer</p>
+          <p>
+            <span class="prompt">$</span> echo $SKILLS
+          </p>
+          <p class="output">
+            AWS Docker Kubernetes Terraform Jenkins Linux Git
+          </p>
+          <p>
+            <span class="prompt">$</span>
+            <span id="typing"></span>
+            <span class="cursor">|</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="section-title">
+        <p>ABOUT ME</p>
+        <h2>Building infrastructure that scales</h2>
+      </div>
+      <div class="about">
+        <div>
+          <p>
+            I'm Suraj Patel, a DevOps Engineer passionate about
+            cloud infrastructure, automation, containerization
+            and reliable software delivery.
+          </p>
+          <p>
+            I enjoy automating repetitive tasks and creating
+            deployment workflows that make applications easier
+            to build, deploy and maintain.
+          </p>
+          <p>
+            I'm continuously learning cloud-native technologies
+            and modern DevOps practices.
+          </p>
+        </div>
+        <div class="about-cards">
+          <div class="card">
+            <strong>Cloud</strong>
+            <span>AWS & cloud infrastructure</span>
+          </div>
+          <div class="card">
+            <strong>Automation</strong>
+            <span>CI/CD & Infrastructure as Code</span>
+          </div>
+          <div class="card">
+            <strong>Containers</strong>
+            <span>Docker & Kubernetes</span>
+          </div>
+          <div class="card">
+            <strong>Monitoring</strong>
+            <span>Metrics & observability</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- SKILLS -->
+  <section id="skills" class="alternate">
+    <div class="container">
+      <div class="section-title">
+        <p>TECH STACK</p>
+        <h2>Skills & Technologies</h2>
+      </div>
+      <div class="skills">
+        <div class="skill">
+          <h3>AWS</h3>
+          <p>EC2, S3, IAM, VPC and CloudWatch</p>
+        </div>
+        <div class="skill">
+          <h3>Docker</h3>
+          <p>Containers, images and Docker Compose</p>
+        </div>
+        <div class="skill">
+          <h3>Kubernetes</h3>
+          <p>Deployments, services and scaling</p>
+        </div>
+        <div class="skill">
+          <h3>Terraform</h3>
+          <p>Infrastructure as Code</p>
+        </div>
+        <div class="skill">
+          <h3>Jenkins</h3>
+          <p>CI/CD pipelines and automation</p>
+        </div>
+        <div class="skill">
+          <h3>Linux</h3>
+          <p>Administration and shell scripting</p>
+        </div>
+        <div class="skill">
+          <h3>Git</h3>
+          <p>Version control and collaboration</p>
+        </div>
+        <div class="skill">
+          <h3>Monitoring</h3>
+          <p>Prometheus and Grafana</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="container">
+      <div class="section-title">
+        <p>EXPERIENCE</p>
+        <h2>My Journey</h2>
+        <span class="note">
+          Sample content. Replace with your real experience.
+        </span>
+      </div>
+      <div class="timeline">
+        <div class="job">
+          <small>SAMPLE EXPERIENCE</small>
+          <h3>DevOps Engineer</h3>
+          <h4>Your Company Name</h4>
+          <p>
+            Worked on cloud infrastructure, automated deployments,
+            Docker-based applications and CI/CD pipelines.
+          </p>
+        </div>
+        <div class="job">
+          <small>SAMPLE EXPERIENCE</small>
+          <h3>Cloud / DevOps Intern</h3>
+          <h4>Example Technologies</h4>
+          <p>
+            Worked with Linux, AWS, Git, Docker and basic
+            infrastructure automation.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- PROJECTS -->
+  <section id="projects" class="alternate">
+    <div class="container">
+      <div class="section-title">
+        <p>PROJECTS</p>
+        <h2>Things I've Built</h2>
+        <span class="note">
+          Sample projects. Replace the links and details with your own.
+        </span>
+      </div>
+      <div class="projects">
+        <div class="project">
+          <div class="number">01</div>
+          <h3>CI/CD Pipeline</h3>
+          <p>
+            Automated build, testing and deployment workflow
+            for a containerized application.
+          </p>
+          <div class="tags">
+            <span>Jenkins</span>
+            <span>Docker</span>
+            <span>AWS</span>
+            <span>Git</span>
+          </div>
+          <a href="#" class="demo">View Project →</a>
+        </div>
+        <div class="project">
+          <div class="number">02</div>
+          <h3>Kubernetes Deployment</h3>
+          <p>
+            A containerized web application deployed using
+            Kubernetes resources and scalable services.
+          </p>
+          <div class="tags">
+            <span>Kubernetes</span>
+            <span>Docker</span>
+            <span>Linux</span>
+          </div>
+          <a href="#" class="demo">View Project →</a>
+        </div>
+        <div class="project">
+          <div class="number">03</div>
+          <h3>AWS Infrastructure</h3>
+          <p>
+            Infrastructure as Code project for provisioning
+            reusable AWS infrastructure.
+          </p>
+          <div class="tags">
+            <span>AWS</span>
+            <span>Terraform</span>
+            <span>IaC</span>
+          </div>
+          <a href="#" class="demo">View Project →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container contact">
+      <div class="section-title">
+        <p>CONTACT</p>
+        <h2>Let's Build Something Reliable</h2>
+      </div>
+      <p>
+        I'm interested in DevOps, cloud engineering and
+        infrastructure opportunities. Feel free to get in touch.
+      </p>
+      <!-- Replace with your real email -->
+      <a
+        href="mailto:suraj.patel@example.com"
+        class="email"
+      >
+        suraj.patel@example.com
+      </a>
+      <div class="buttons">
+        <!-- Replace with your real profile -->
+        <a
+          href="https://www.linkedin.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn primary"
+        >
+          LinkedIn
+        </a>
+        <!-- Replace with your real profile -->
+        <a
+          href="https://github.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn secondary"
+        >
+          GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+  <!-- FOOTER -->
+  <footer>
+    © <span id="year"></span> Suraj Patel |
+    DevOps Engineer
+  </footer>
+  <button
+    id="top"
+    type="button"
+    aria-label="Back to top"
+  >
+    ↑
+  </button>
+  <script>
+    // --------------------------
+    // Mobile Menu
+    // --------------------------
+    const menu = document.getElementById("menu");
+    const nav = document.getElementById("nav");
+    menu.addEventListener("click", () => {
+      nav.classList.toggle("open");
+      if (nav.classList.contains("open")) {
+        menu.textContent = "✕";
+      } else {
+        menu.textContent = "☰";
+      }
+    });
+    document.querySelectorAll("#nav a").forEach(link => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("open");
+        menu.textContent = "☰";
+      });
+    });
+    // --------------------------
+    // Current Year
+    // --------------------------
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+    // --------------------------
+    // Scroll To Top
+    // --------------------------
+    const topButton = document.getElementById("top");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 500) {
+        topButton.classList.add("show");
+      } else {
+        topButton.classList.remove("show");
+      }
+    });
+    topButton.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    });
+    // --------------------------
+    // Terminal Typing Animation
+    // --------------------------
+    const typing = document.getElementById("typing");
+    const commands = [
+      "terraform apply",
+      "docker compose up",
+      "kubectl get pods",
+      "git push origin main"
+    ];
+    let commandNumber = 0;
+    let characterNumber = 0;
+    let deleting = false;
+    function typeCommand() {
+      const command = commands[commandNumber];
+      if (!deleting) {
+        typing.textContent =
+          command.substring(0, characterNumber + 1);
+        characterNumber++;
+        if (characterNumber === command.length) {
+          deleting = true;
+          setTimeout(typeCommand, 1300);
+          return;
+        }
+      } else {
+        typing.textContent =
+          command.substring(0, characterNumber - 1);
+        characterNumber--;
+        if (characterNumber === 0) {
+          deleting = false;
+          commandNumber =
+            (commandNumber + 1) % commands.length;
+        }
+      }
+      setTimeout(
+        typeCommand,
+        deleting ? 45 : 80
+      );
+    }
+    typeCommand();
+    // --------------------------
+    // Placeholder Project Links
+    // --------------------------
+    document.querySelectorAll(".demo").forEach(link => {
+      link.addEventListener("click", event => {
+        if (link.getAttribute("href") === "#") {
+          event.preventDefault();
+          alert(
+            "Replace this placeholder with your GitHub project URL."
+          );
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
